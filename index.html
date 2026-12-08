@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game XOX</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #eaf2ff;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 350px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .cell {
+            height: 90px;
+            font-size: 40px;
+            font-weight: bold;
+            background: #dce8ff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button.restart {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎮 GAME XOX</h1>
+    <p>Permainan Dua Pemain</p>
+
+    <h3 id="status">Giliran Pemain X</h3>
+
+    <div class="board">
+        <button class="cell" onclick="pilih(0)"></button>
+        <button class="cell" onclick="pilih(1)"></button>
+        <button class="cell" onclick="pilih(2)"></button>
+        <button class="cell" onclick="pilih(3)"></button>
+        <button class="cell" onclick="pilih(4)"></button>
+        <button class="cell" onclick="pilih(5)"></button>
+        <button class="cell" onclick="pilih(6)"></button>
+        <button class="cell" onclick="pilih(7)"></button>
+        <button class="cell" onclick="pilih(8)"></button>
+    </div>
+
+    <button class="restart" onclick="ulang()">
+        Mulai Ulang
+    </button>
+
+</div>
+
+<script>
+    let pemain = "X";
+    let papan = ["","","","","","","","",""];
+    let aktif = true;
+
+    const kotak = document.querySelectorAll(".cell");
+    const status = document.getElementById("status");
+
+    const menang = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+    ];
+
+    function pilih(i) {
+        if (papan[i] !== "" || !aktif) return;
+
+        papan[i] = pemain;
+        kotak[i].textContent = pemain;
+
+        cek();
+    }
+
+    function cek() {
+        for (let pola of menang) {
+            let [a,b,c] = pola;
+
+            if (papan[a] !== "" &&
+                papan[a] === papan[b] &&
+                papan[b] === papan[c]) {
+
+                status.textContent = "Pemain " + pemain + " Menang!";
+                aktif = false;
+                return;
+            }
+        }
+
+        if (!papan.includes("")) {
+            status.textContent = "Permainan Seri!";
+            aktif = false;
+            return;
+        }
+
+        pemain = pemain === "X" ? "O" : "X";
+        status.textContent = "Giliran Pemain " + pemain;
+    }
+
+    function ulang() {
+        pemain = "X";
+        papan = ["","","","","","","","",""];
+        aktif = true;
+
+        kotak.forEach(k => k.textContent = "");
+
+        status.textContent = "Giliran Pemain X";
+    }
+</script>
+
+</body>
+</html>
